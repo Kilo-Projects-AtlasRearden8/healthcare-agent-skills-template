@@ -15,6 +15,7 @@ A complete template repository for MCP agent skills targeting healthcare workflo
 4. **Thread-safe JSON Store** (`src/health_skills/store.py`) — Local file persistence at `~/.health_skills/data.json`
 5. **Demo Planner CLI** (`src/health_skills/planner_cli.py`) — Test routing offline without an LLM
 6. **28 Unit Tests** — All pass offline (no network, no keys, no LLM)
+7. **Example Config** (`examples/env.example`) — Shows all environment variables with defaults
 
 ### Key Design Decisions
 
@@ -23,6 +24,7 @@ A complete template repository for MCP agent skills targeting healthcare workflo
 - **Offline-testable** — planner falls back to keyword routing when LLM unavailable
 - **MCP 2.x compatible** — uses `on_list_tools`/`on_call_tool` callbacks
 - **MIT License** with exact copyright: `Copyright (c) 2026 Asdale Dynamics, LLC`
+- **Beginner-friendly README** — plain English, step-by-step, warm tone per Asdale Dynamics style
 
 ## How to Run It
 
@@ -52,15 +54,19 @@ PYTHONPATH=src pytest -v
 | All 28 tests pass | ✅ PASS |
 | MCP server starts without error | ✅ PASS |
 | Planner CLI routes all 3 skills correctly | ✅ PASS |
+| Package installs in editable mode | ✅ PASS |
+| Console script `health-skills` works | ✅ PASS |
 | LICENSE contains exact copyright line | ✅ PASS |
 | README credits Asdale Dynamics, LLC | ✅ PASS |
 | No `.github/workflows` files | ✅ PASS |
 | No secrets, API keys, or personal data | ✅ PASS |
-| Git initialized and committed | ✅ PASS |
+| No `.github` directory at all | ✅ PASS |
+| Git initialized with clean commits | ✅ PASS |
+| Example env file present | ✅ PASS |
 
 Test output:
 ```
-============================== 28 passed in 0.66s ==============================
+============================== 28 passed in 0.69s ==============================
 ```
 
 ## Known Gaps / Future Improvements
@@ -75,3 +81,13 @@ Test output:
 8. **No data export/import** — Could add JSON/CSV export for portability
 9. **No configuration file** — All config via environment variables; could add `config.toml`
 10. **Planner only supports single-tool plans** — Could extend to multi-step plans (e.g., "log shift then add CE credit")
+11. **No pyproject.toml `classifiers`** — Could add Trove classifiers for PyPI visibility (not needed for template use)
+12. **No pre-commit hooks** — Could add ruff/black/mypy checks for contributors
+
+## Files Changed in This Review
+
+- **README.md** — Completely rewritten for beginner-friendly tone, step-by-step Quick Start, MCP client config walkthrough, Ollama setup guide, tool tables with required/optional args
+- **examples/env.example** — Added with all environment variables documented
+- **STATUS.md** — Updated with full verification matrix and current gaps
+
+All tests pass, server runs, package installs, git committed.
